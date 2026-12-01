@@ -29,8 +29,8 @@ print(x)
 
 
 
-x =  np.random.rand(5)  #  it produce the randome num btw 0 and 1
-print(x)
+x =  np.random.rand(10,10)  #  it produce the randome num btw 0 and 1
+print("first neuro :",x)
 
 
 
