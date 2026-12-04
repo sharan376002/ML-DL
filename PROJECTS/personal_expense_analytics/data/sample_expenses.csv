@@ -1,0 +1,202 @@
+date,description,amount,tx_type,category,payment_method
+2026-06-01,TechCorp Monthly Salary Credit,68000.0,income,Income,Bank Transfer
+2026-06-01,Amazon India Shopping,1656.68,expense,Shopping,Credit Card
+2026-06-02,House Rent Transfer,17500.0,expense,Rent & Housing,Bank Transfer
+2026-06-02,Apollo Pharmacy,870.27,expense,Healthcare,UPI
+2026-06-03,BookMyShow Tickets,348.87,expense,Entertainment,UPI
+2026-06-03,Uber Ride,327.69,expense,Transport,UPI
+2026-06-04,IndianOil Petrol Pump,1769.08,expense,Transport,Credit Card
+2026-06-05,ACT Fibernet Broadband,1099.0,expense,Utilities,UPI
+2026-06-07,BESCOM Electricity Bill,1733.66,expense,Utilities,UPI
+2026-06-07,DMart Supermarket,1518.79,expense,Groceries,Debit Card
+2026-06-08,Uber Ride,292.73,expense,Transport,UPI
+2026-06-09,BookMyShow Tickets,474.28,expense,Entertainment,UPI
+2026-06-10,Netflix Subscription,649.0,expense,Entertainment,Credit Card
+2026-06-11,Uber Ride,234.48,expense,Transport,UPI
+2026-06-12,Udemy Course Purchase,1102.73,expense,Education,Credit Card
+2026-06-12,Udemy Course Purchase,1076.35,expense,Education,Credit Card
+2026-06-12,Spotify Premium,119.0,expense,Entertainment,UPI
+2026-06-13,DMart Supermarket,1274.09,expense,Groceries,Debit Card
+2026-06-13,DMart Supermarket,1600.35,expense,Groceries,Debit Card
+2026-06-14,Amazon India Shopping,518.33,expense,Shopping,Credit Card
+2026-06-21,BookMyShow Tickets,898.96,expense,Entertainment,UPI
+2026-06-21,Udemy Course Purchase,1117.52,expense,Education,Credit Card
+2026-06-24,FreshVeg Mart,328.17,expense,Groceries,UPI
+2026-06-25,Swiggy Food Order,408.49,expense,Food & Dining,UPI
+2026-06-25,Swiggy Food Order,382.06,expense,Food & Dining,UPI
+2026-06-26,Zomato Dinner,807.66,expense,Food & Dining,Credit Card
+2026-06-26,Apollo Pharmacy,385.71,expense,Healthcare,UPI
+2026-06-27,Myntra Apparel,1320.21,expense,Shopping,Credit Card
+2026-06-28,DMart Supermarket,1519.02,expense,Groceries,Debit Card
+2026-06-29,BookMyShow Tickets,663.58,expense,Entertainment,UPI
+2026-07-01,TechCorp Monthly Salary Credit,68000.0,income,Income,Bank Transfer
+2026-07-02,Apollo Pharmacy,444.69,expense,Healthcare,UPI
+2026-07-02,Apollo Pharmacy,981.94,expense,Healthcare,UPI
+2026-07-02,House Rent Transfer,17500.0,expense,Rent & Housing,Bank Transfer
+2026-07-03,Zomato Dinner,392.92,expense,Food & Dining,Credit Card
+2026-07-05,ACT Fibernet Broadband,1099.0,expense,Utilities,UPI
+2026-07-07,BESCOM Electricity Bill,1475.7,expense,Utilities,UPI
+2026-07-08,Third Wave Coffee,419.36,expense,Food & Dining,UPI
+2026-07-08,FreshVeg Mart,630.14,expense,Groceries,UPI
+2026-07-09,IndianOil Petrol Pump,1509.07,expense,Transport,Credit Card
+2026-07-10,Netflix Subscription,649.0,expense,Entertainment,Credit Card
+2026-07-11,Myntra Apparel,889.64,expense,Shopping,Credit Card
+2026-07-11,Myntra Apparel,2132.85,expense,Shopping,Credit Card
+2026-07-12,Spotify Premium,119.0,expense,Entertainment,UPI
+2026-07-13,Uber Ride,342.6,expense,Transport,UPI
+2026-07-13,Metro Card Recharge,380.98,expense,Transport,UPI
+2026-07-14,Myntra Apparel,1713.9,expense,Shopping,Credit Card
+2026-07-15,Freelance ML Consulting Payout,9906.18,income,Income,Bank Transfer
+2026-07-15,Myntra Apparel,942.88,expense,Shopping,Credit Card
+2026-07-17,Metro Card Recharge,375.42,expense,Transport,UPI
+2026-07-17,FreshVeg Mart,511.95,expense,Groceries,UPI
+2026-07-20,DMart Supermarket,2242.96,expense,Groceries,Debit Card
+2026-07-21,Swiggy Food Order,499.57,expense,Food & Dining,UPI
+2026-07-21,FreshVeg Mart,355.19,expense,Groceries,UPI
+2026-07-23,Myntra Apparel,1646.81,expense,Shopping,Credit Card
+2026-07-24,IndianOil Petrol Pump,931.53,expense,Transport,Credit Card
+2026-07-24,Myntra Apparel,894.74,expense,Shopping,Credit Card
+2026-07-25,IndianOil Petrol Pump,956.85,expense,Transport,Credit Card
+2026-07-26,BigBasket Groceries,1373.18,expense,Groceries,UPI
+2026-07-28,IndianOil Petrol Pump,1733.8,expense,Transport,Credit Card
+2026-07-29,Uber Ride,338.4,expense,Transport,UPI
+2026-07-29,Amazon India Shopping,1993.52,expense,Shopping,Credit Card
+2026-07-30,BookMyShow Tickets,750.64,expense,Entertainment,UPI
+2026-08-01,TechCorp Monthly Salary Credit,68000.0,income,Income,Bank Transfer
+2026-08-01,Swiggy Food Order,306.51,expense,Food & Dining,UPI
+2026-08-02,House Rent Transfer,17500.0,expense,Rent & Housing,Bank Transfer
+2026-08-02,Myntra Apparel,1089.2,expense,Shopping,Credit Card
+2026-08-03,Udemy Course Purchase,1476.98,expense,Education,Credit Card
+2026-08-03,DMart Supermarket,2417.43,expense,Groceries,Debit Card
+2026-08-03,Swiggy Food Order,409.33,expense,Food & Dining,UPI
+2026-08-05,ACT Fibernet Broadband,1099.0,expense,Utilities,UPI
+2026-08-05,Swiggy Food Order,429.39,expense,Food & Dining,UPI
+2026-08-06,Apollo Pharmacy,681.53,expense,Healthcare,UPI
+2026-08-07,BESCOM Electricity Bill,1610.86,expense,Utilities,UPI
+2026-08-09,FreshVeg Mart,528.01,expense,Groceries,UPI
+2026-08-09,BookMyShow Tickets,1100.1,expense,Entertainment,UPI
+2026-08-10,Netflix Subscription,649.0,expense,Entertainment,Credit Card
+2026-08-10,Apollo Pharmacy,453.53,expense,Healthcare,UPI
+2026-08-12,Spotify Premium,119.0,expense,Entertainment,UPI
+2026-08-14,Amazon India Shopping,2523.38,expense,Shopping,Credit Card
+2026-08-15,IndianOil Petrol Pump,789.15,expense,Transport,Credit Card
+2026-08-16,Third Wave Coffee,217.92,expense,Food & Dining,UPI
+2026-08-16,Myntra Apparel,2309.64,expense,Shopping,Credit Card
+2026-08-18,FreshVeg Mart,728.14,expense,Groceries,UPI
+2026-08-18,Amazon India Shopping,944.75,expense,Shopping,Credit Card
+2026-08-21,Udemy Course Purchase,1006.66,expense,Education,Credit Card
+2026-08-21,Myntra Apparel,1334.81,expense,Shopping,Credit Card
+2026-08-23,Swiggy Food Order,465.58,expense,Food & Dining,UPI
+2026-08-25,IndianOil Petrol Pump,794.62,expense,Transport,Credit Card
+2026-08-25,IndianOil Petrol Pump,1489.42,expense,Transport,Credit Card
+2026-08-28,DMart Supermarket,2225.54,expense,Groceries,Debit Card
+2026-08-28,BigBasket Groceries,1395.64,expense,Groceries,UPI
+2026-08-29,Third Wave Coffee,491.44,expense,Food & Dining,UPI
+2026-08-29,Swiggy Food Order,634.51,expense,Food & Dining,UPI
+2026-08-30,IndianOil Petrol Pump,650.66,expense,Transport,Credit Card
+2026-08-31,BigBasket Groceries,1983.14,expense,Groceries,UPI
+2026-09-01,TechCorp Monthly Salary Credit,68000.0,income,Income,Bank Transfer
+2026-09-02,DMart Supermarket,1824.72,expense,Groceries,Debit Card
+2026-09-02,House Rent Transfer,17500.0,expense,Rent & Housing,Bank Transfer
+2026-09-04,Swiggy Food Order,274.28,expense,Food & Dining,UPI
+2026-09-05,ACT Fibernet Broadband,1099.0,expense,Utilities,UPI
+2026-09-05,Metro Card Recharge,426.56,expense,Transport,UPI
+2026-09-06,BigBasket Groceries,1468.46,expense,Groceries,UPI
+2026-09-06,Swiggy Food Order,528.16,expense,Food & Dining,UPI
+2026-09-07,FreshVeg Mart,419.45,expense,Groceries,UPI
+2026-09-07,Metro Card Recharge,559.4,expense,Transport,UPI
+2026-09-07,Swiggy Food Order,326.52,expense,Food & Dining,UPI
+2026-09-07,BESCOM Electricity Bill,1517.09,expense,Utilities,UPI
+2026-09-09,Uber Ride,455.02,expense,Transport,UPI
+2026-09-10,Netflix Subscription,649.0,expense,Entertainment,Credit Card
+2026-09-12,Uber Ride,284.02,expense,Transport,UPI
+2026-09-12,Spotify Premium,119.0,expense,Entertainment,UPI
+2026-09-15,Apollo Pharmacy,492.46,expense,Healthcare,UPI
+2026-09-15,Zomato Dinner,417.38,expense,Food & Dining,Credit Card
+2026-09-15,DMart Supermarket,2554.44,expense,Groceries,Debit Card
+2026-09-15,Freelance ML Consulting Payout,10842.01,income,Income,Bank Transfer
+2026-09-16,Apollo Pharmacy,936.37,expense,Healthcare,UPI
+2026-09-18,Myntra Apparel,2121.25,expense,Shopping,Credit Card
+2026-09-18,Swiggy Food Order,294.09,expense,Food & Dining,UPI
+2026-09-18,Udemy Course Purchase,596.91,expense,Education,Credit Card
+2026-09-19,BigBasket Groceries,1615.18,expense,Groceries,UPI
+2026-09-19,Amazon India Shopping,1466.24,expense,Shopping,Credit Card
+2026-09-19,BigBasket Groceries,2003.61,expense,Groceries,UPI
+2026-09-21,Myntra Apparel,2373.08,expense,Shopping,Credit Card
+2026-09-22,IndianOil Petrol Pump,1476.17,expense,Transport,Credit Card
+2026-09-24,BigBasket Groceries,1370.41,expense,Groceries,UPI
+2026-09-24,BookMyShow Tickets,947.12,expense,Entertainment,UPI
+2026-09-26,Third Wave Coffee,456.43,expense,Food & Dining,UPI
+2026-09-28,Metro Card Recharge,518.72,expense,Transport,UPI
+2026-09-30,DMart Supermarket,2456.42,expense,Groceries,Debit Card
+2026-10-01,TechCorp Monthly Salary Credit,68000.0,income,Income,Bank Transfer
+2026-10-02,House Rent Transfer,17500.0,expense,Rent & Housing,Bank Transfer
+2026-10-02,FreshVeg Mart,731.57,expense,Groceries,UPI
+2026-10-03,DMart Supermarket,2067.74,expense,Groceries,Debit Card
+2026-10-03,Amazon India Shopping,1901.71,expense,Shopping,Credit Card
+2026-10-04,Myntra Apparel,2296.18,expense,Shopping,Credit Card
+2026-10-05,ACT Fibernet Broadband,1099.0,expense,Utilities,UPI
+2026-10-07,BESCOM Electricity Bill,1901.63,expense,Utilities,UPI
+2026-10-08,Amazon India Shopping,1694.68,expense,Shopping,Credit Card
+2026-10-09,FreshVeg Mart,334.25,expense,Groceries,UPI
+2026-10-09,IndianOil Petrol Pump,802.33,expense,Transport,Credit Card
+2026-10-09,Metro Card Recharge,571.6,expense,Transport,UPI
+2026-10-10,Zomato Dinner,756.43,expense,Food & Dining,Credit Card
+2026-10-10,Myntra Apparel,1477.28,expense,Shopping,Credit Card
+2026-10-10,Netflix Subscription,649.0,expense,Entertainment,Credit Card
+2026-10-11,BookMyShow Tickets,528.95,expense,Entertainment,UPI
+2026-10-12,Spotify Premium,119.0,expense,Entertainment,UPI
+2026-10-12,Swiggy Food Order,379.59,expense,Food & Dining,UPI
+2026-10-13,Zomato Dinner,342.45,expense,Food & Dining,Credit Card
+2026-10-13,Swiggy Food Order,287.14,expense,Food & Dining,UPI
+2026-10-19,Myntra Apparel,1660.89,expense,Shopping,Credit Card
+2026-10-20,Zomato Dinner,879.83,expense,Food & Dining,Credit Card
+2026-10-20,Metro Card Recharge,599.54,expense,Transport,UPI
+2026-10-20,BigBasket Groceries,1022.98,expense,Groceries,UPI
+2026-10-21,Apollo Pharmacy,699.6,expense,Healthcare,UPI
+2026-10-22,Team Dinner Celebration Bill,4650.0,expense,Food & Dining,Credit Card
+2026-10-23,Myntra Apparel,1234.11,expense,Shopping,Credit Card
+2026-10-24,DMart Supermarket,2095.8,expense,Groceries,Debit Card
+2026-10-27,Myntra Apparel,1642.82,expense,Shopping,Credit Card
+2026-10-27,Metro Card Recharge,462.97,expense,Transport,UPI
+2026-10-28,DMart Supermarket,1434.48,expense,Groceries,Debit Card
+2026-10-28,Myntra Apparel,1148.77,expense,Shopping,Credit Card
+2026-10-29,Third Wave Coffee,196.51,expense,Food & Dining,UPI
+2026-10-30,Third Wave Coffee,242.58,expense,Food & Dining,UPI
+2026-10-30,Apollo Pharmacy,311.66,expense,Healthcare,UPI
+2026-11-01,TechCorp Monthly Salary Credit,68000.0,income,Income,Bank Transfer
+2026-11-01,Uber Ride,200.98,expense,Uncategorized,UPI
+2026-11-02,Udemy Course Purchase,1357.59,expense,Uncategorized,Credit Card
+2026-11-02,House Rent Transfer,17500.0,expense,Uncategorized,Bank Transfer
+2026-11-04,Myntra Apparel,1301.25,expense,Uncategorized,Credit Card
+2026-11-04,BigBasket Groceries,1012.87,expense,Uncategorized,UPI
+2026-11-05,IndianOil Petrol Pump,1144.25,expense,Uncategorized,Credit Card
+2026-11-05,ACT Fibernet Broadband,1099.0,expense,Uncategorized,UPI
+2026-11-06,Zomato Dinner,726.98,expense,Uncategorized,Credit Card
+2026-11-07,BESCOM Electricity Bill,1405.38,expense,Uncategorized,UPI
+2026-11-07,Third Wave Coffee,405.56,expense,Uncategorized,UPI
+2026-11-07,Swiggy Food Order,799.2,expense,Uncategorized,UPI
+2026-11-08,Apollo Pharmacy,476.78,expense,Uncategorized,UPI
+2026-11-09,Third Wave Coffee,387.44,expense,Uncategorized,UPI
+2026-11-09,Udemy Course Purchase,543.09,expense,Uncategorized,Credit Card
+2026-11-10,Netflix Subscription,649.0,expense,Uncategorized,Credit Card
+2026-11-10,BigBasket Groceries,1446.98,expense,Uncategorized,UPI
+2026-11-12,Spotify Premium,119.0,expense,Uncategorized,UPI
+2026-11-12,Apple Store Electronics Purchase,28999.0,expense,Shopping,Credit Card
+2026-11-12,Metro Card Recharge,391.56,expense,Uncategorized,UPI
+2026-11-15,Freelance ML Consulting Payout,12999.67,income,Income,Bank Transfer
+2026-11-20,Dental Surgery & Hospital Clinic,9800.0,expense,Uncategorized,Credit Card
+2026-11-22,BigBasket Groceries,1189.69,expense,Uncategorized,UPI
+2026-11-22,Apollo Pharmacy,984.45,expense,Uncategorized,UPI
+2026-11-23,Apollo Pharmacy,341.88,expense,Uncategorized,UPI
+2026-11-23,IndianOil Petrol Pump,1141.84,expense,Uncategorized,Credit Card
+2026-11-24,Amazon India Shopping,782.29,expense,Uncategorized,Credit Card
+2026-11-25,Third Wave Coffee,211.4,expense,Uncategorized,UPI
+2026-11-26,Apollo Pharmacy,400.49,expense,Uncategorized,UPI
+2026-11-26,Third Wave Coffee,403.4,expense,Uncategorized,UPI
+2026-11-27,BigBasket Groceries,1453.82,expense,Uncategorized,UPI
+2026-11-28,Swiggy Food Order,366.98,expense,Uncategorized,UPI
+2026-11-28,Apollo Pharmacy,443.46,expense,Uncategorized,UPI
+2026-11-28,Apollo Pharmacy,283.91,expense,Uncategorized,UPI
+2026-11-29,IndianOil Petrol Pump,1655.92,expense,Uncategorized,Credit Card
+2026-11-29,BookMyShow Tickets,488.41,expense,Uncategorized,UPI

@@ -1,0 +1,201 @@
+================================================================================
+MACHINE LEARNING - QUICK REVISION & IMPORTANT NOTES
+================================================================================
+
+1. TYPES OF MACHINE LEARNING
+--------------------------------------------------------------------------------
+- Supervised Learning: Learns mapping X -> y from labeled data.
+  * Regression: Continuous output (e.g., house price, temperature).
+  * Classification: Discrete labels (e.g., spam vs not spam, multi-class).
+- Unsupervised Learning: Finds hidden structure in unlabeled data (X only).
+  * Clustering (K-Means, DBSCAN, Hierarchical), Dimensionality Reduction (PCA).
+- Semi-Supervised Learning: Small labeled set + large unlabeled set.
+- Self-Supervised Learning: Generates pseudo-labels from data itself (e.g., masked tokens).
+- Reinforcement Learning: Agent learns policy via rewards/penalties in an environment.
+
+
+2. BIAS-VARIANCE TRADEOFF & MODEL FITTING
+--------------------------------------------------------------------------------
+Total Error = Bias^2 + Variance + Irreducible Noise
+
+- Underfitting (High Bias, Low Variance):
+  * Model is too simple; fails to capture underlying patterns.
+  * High training error AND high validation/test error.
+  * Fix: Increase model complexity, add relevant features, reduce regularization.
+
+- Overfitting (Low Bias, High Variance):
+  * Model memorizes training data & noise; poor generalization.
+  * Very low training error, high validation/test error.
+  * Fix: More training data, regularization (L1/L2), cross-validation, pruning,
+    early stopping, reduce features, ensemble methods (e.g., Random Forest).
+
+
+3. DATA PREPROCESSING & FEATURE ENGINEERING
+--------------------------------------------------------------------------------
+ALWAYS fit transformers (scalers, imputers, encoders, PCA) ONLY on training data,
+then transform validation/test data -> prevents DATA LEAKAGE.
+
+- Train / Val / Test Split:
+  * Train: Fit model parameters.
+  * Validation: Tune hyperparameters & select model.
+  * Test: Final unbiased evaluation (touch only once at the end).
+  * For time-series: NEVER random-split; split chronologically (TimeSeriesSplit).
+
+- Feature Scaling:
+  * Standardization (Z-score): (x - mean) / std  -> mean=0, std=1. Better with outliers.
+  * Normalization (Min-Max): (x - min) / (max - min) -> [0, 1]. Sensitive to outliers.
+  * Required for: Distance/gradient-based models (KNN, SVM, Linear/Logistic Reg,
+    Neural Nets, K-Means, PCA).
+  * NOT required for: Tree-based models (Decision Trees, Random Forest, XGBoost).
+
+- Encoding Categorical Variables:
+  * Nominal (no order): One-Hot Encoding (watch out for multicollinearity -> drop first
+    for linear models).
+  * Ordinal (ordered): Ordinal/Label Encoding (preserve order).
+  * High cardinality: Target Encoding (compute out-of-fold to prevent leakage),
+    Frequency Encoding, or Embeddings.
+
+- Handling Missing Values:
+  * Numerical: Mean (symmetric), Median (skewed/outliers), KNN/Iterative imputer.
+  * Categorical: Mode or explicit "Missing" category.
+  * Add a binary missingness indicator if missingness itself carries signal.
+
+
+4. REGULARIZATION & OPTIMIZATION
+--------------------------------------------------------------------------------
+- L1 Regularization (Lasso): Penalty = lambda * sum(|w_i|)
+  * Drives irrelevant weights to EXACTLY 0 -> built-in Feature Selection (sparse).
+- L2 Regularization (Ridge): Penalty = lambda * sum(w_i^2)
+  * Shrinks weights smoothly toward 0 (never exactly 0); handles multicollinearity.
+- ElasticNet: Combines L1 + L2 penalties.
+
+- Gradient Descent Variants:
+  * Batch GD: Uses entire dataset per step (stable, slow on large data).
+  * Stochastic GD (SGD): 1 sample per step (fast, noisy updates, escapes local minima).
+  * Mini-Batch GD: Small batch (e.g., 32, 64) -> standard in practice.
+  * Learning Rate (alpha): Too high -> diverges/overshoots; too low -> slow convergence.
+
+
+5. CORE SUPERVISED ALGORITHMS
+--------------------------------------------------------------------------------
+[A] Linear Regression
+- Predicts y_hat = w^T x + b by minimizing MSE (OLS).
+- Key Assumptions (LINE):
+  1. Linearity between features & target.
+  2. Independence of errors.
+  3. Normality of residuals.
+  4. Equal variance of residuals (Homoscedasticity) + no high multicollinearity (check VIF).
+
+[B] Logistic Regression (Classification)
+- Applies Sigmoid: p = 1 / (1 + e^-z) to output probabilities in (0, 1).
+- Minimizes Binary Cross-Entropy (Log Loss) — NOT MSE (MSE is non-convex here).
+- Linear decision boundary; works well as a strong, interpretable baseline.
+
+[C] k-Nearest Neighbors (k-NN)
+- Non-parametric, lazy learner (no training phase; slow at inference O(N)).
+- Predicts by majority vote / average of k closest points (Euclidean/Manhattan/Cosine).
+- Small k -> high variance (overfits); large k -> high bias (underfits).
+- Sensitive to feature scale & Curse of Dimensionality.
+
+[D] Naive Bayes
+- Probabilistic classifier using Bayes' Theorem with conditional independence assumption.
+- Variants: GaussianNB (continuous), MultinomialNB (word counts/NLP), BernoulliNB (binary).
+- Very fast, works well on high-dimensional text data despite naive assumption.
+
+[E] Support Vector Machines (SVM)
+- Finds hyperplane maximizing the margin between classes using support vectors.
+- C parameter: High C -> hard margin (low bias, high variance); Low C -> soft margin.
+- Kernel Trick: Maps data to higher dimensions without explicit transform
+  (Linear, Polynomial, RBF/Gaussian).
+- Great for medium-sized, high-dimensional datasets; requires feature scaling.
+
+[F] Decision Trees
+- Splits data greedily to maximize information gain / minimize impurity:
+  * Classification: Gini Impurity = 1 - sum(p_i^2)  OR  Entropy = -sum(p_i * log2(p_i))
+  * Regression: Variance reduction / MSE.
+- Pros: Interpretable, handles non-linearities & mixed types, no scaling needed.
+- Cons: Prone to overfitting -> control with max_depth, min_samples_split, pruning.
+
+[G] Ensemble Methods (Bagging vs Boosting)
+- Bagging (Bootstrap Aggregating) -> Reduces VARIANCE:
+  * Random Forest: Trains many deep trees in parallel on bootstrap samples + random
+    feature subsets per split (decorrelates trees). Hard to overfit, robust baseline.
+- Boosting -> Reduces BIAS (trains trees sequentially, each fixing prior errors):
+  * AdaBoost: Reweights misclassified samples.
+  * Gradient Boosting (GBM): Fits next tree to negative gradient (pseudo-residuals) of loss.
+  * XGBoost / LightGBM / CatBoost: Regularized, fast GBDTs; top performers on tabular data.
+    (Note: Boosting can overfit if n_estimators is too high or learning_rate isn't tuned.)
+
+
+6. CORE UNSUPERVISED ALGORITHMS
+--------------------------------------------------------------------------------
+- K-Means Clustering:
+  * Assigns points to K centroids, updates centroids iteratively (minimizes inertia/WCSS).
+  * Assumes spherical, similarly sized clusters; sensitive to outliers & initialization
+    (use K-Means++). Choose K via Elbow Method or Silhouette Score.
+- DBSCAN:
+  * Density-based clustering (params: eps, min_samples).
+  * Finds arbitrary-shaped clusters, automatically marks outliers as noise (-1),
+    no need to pre-specify K. Struggles with varying cluster densities.
+- Hierarchical Clustering:
+  * Builds tree (dendrogram) via agglomerative (bottom-up) or divisive (top-down).
+- PCA (Principal Component Analysis):
+  * Linear dimensionality reduction finding orthogonal axes (Principal Components)
+    that maximize variance (via covariance matrix eigenvectors / SVD).
+  * Must standardize features before PCA! Used for compression, noise reduction, visualization.
+- t-SNE / UMAP:
+  * Non-linear reduction mainly for 2D/3D visualization (preserves local neighborhood structure).
+
+
+7. EVALUATION METRICS & CROSS-VALIDATION
+--------------------------------------------------------------------------------
+[Regression Metrics]
+- MAE: mean(|y - y_hat|) -> interpretable, robust to outliers.
+- MSE: mean((y - y_hat)^2) -> penalizes large errors heavily.
+- RMSE: sqrt(MSE) -> same units as target y.
+- R^2 (Coeff. of Determination): Proportion of variance explained (1 is ideal).
+  Use Adjusted R^2 when comparing models with different numbers of features.
+
+[Classification Metrics]
+From Confusion Matrix: TP, FP (Type I error), FN (Type II error), TN
+- Accuracy = (TP + TN) / Total  -> MISLEADING on imbalanced datasets!
+- Precision = TP / (TP + FP)     -> "Of predicted positives, how many are right?"
+  (Prioritize when FP is costly, e.g., spam filter blocking important mail)
+- Recall (Sensitivity) = TP / (TP + FN) -> "Of actual positives, how many did we catch?"
+  (Prioritize when FN is costly, e.g., cancer screening, fraud detection)
+- F1-Score = 2 * (Precision * Recall) / (Precision + Recall) -> Harmonic mean.
+- ROC-AUC: TPR vs FPR across all thresholds (0.5 = random, 1.0 = perfect).
+- PR-AUC: Precision vs Recall across thresholds -> BETTER than ROC-AUC for heavy class imbalance.
+
+[Cross-Validation]
+- K-Fold CV: Splits train set into K folds, trains K times, averages score.
+- Stratified K-Fold: Preserves class proportions in each fold (use for classification).
+- Leave-One-Out (LOOCV): K = N (high variance, expensive; only for tiny datasets).
+
+
+8. HANDLING IMBALANCED DATASETS
+--------------------------------------------------------------------------------
+- Use Stratified splits and evaluate with F1, Precision/Recall, or PR-AUC (not Accuracy).
+- Class Weights: Set class_weight='balanced' (penalizes minority class errors more).
+- Resampling (ONLY inside training folds, never on val/test!):
+  * Oversampling minority: Random oversampling, SMOTE (synthetic neighbors).
+  * Undersampling majority: Random undersampling, Tomek links.
+- Threshold Tuning: Adjust decision threshold (default 0.5) using Precision-Recall curve.
+
+
+9. QUICK CHEAT SHEET: WHEN TO USE WHAT
+--------------------------------------------------------------------------------
+- Tabular data (medium/large) -> Gradient Boosted Trees (XGBoost / LightGBM / CatBoost)
+  or Random Forest.
+- Need high interpretability -> Linear/Logistic Regression, shallow Decision Tree.
+- High-dimensional sparse data (text / TF-IDF) -> Naive Bayes, Linear SVM, Logistic Reg.
+- Small dataset with complex boundaries -> SVM (RBF kernel), regularized models + CV.
+- Anomaly / outlier detection -> Isolation Forest, One-Class SVM, DBSCAN.
+- Feature selection -> Lasso (L1), Tree feature importances, Permutation importance, RFE.
+
+GOLDEN RULES TO REMEMBER:
+1. Always start with a simple baseline (Logistic/Linear Reg) before complex models.
+2. Data quality & feature engineering usually beat algorithm tweaking.
+3. Never touch the test set during training, scaling, feature selection, or tuning.
+4. Check train vs. validation error first to diagnose Bias vs. Variance before acting.
+================================================================================

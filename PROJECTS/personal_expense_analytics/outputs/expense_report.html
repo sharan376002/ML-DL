@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Personal Expense Analytics Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f8fafc; color: #0f172a; margin: 0; padding: 24px; }
+    .container { max-width: 1120px; margin: 0 auto; }
+    h1 { margin-bottom: 4px; }
+    .subtitle { color: #475569; margin-bottom: 24px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px; }
+    .card { background: #ffffff; border: 1px solid #e2e8f0; border-radius: 10px; padding: 16px 18px; box-shadow: 0 1px 2px rgba(0,0,0,0.04); }
+    .kpi-label { font-size: 12px; text-transform: uppercase; color: #64748b; letter-spacing: 0.05em; }
+    .kpi-value { font-size: 24px; font-weight: 700; margin-top: 6px; }
+    .charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(460px, 1fr)); gap: 18px; margin-bottom: 24px; }
+    .charts img { width: 100%; border-radius: 8px; border: 1px solid #e2e8f0; background: #fff; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid #e2e8f0; }
+    th { background: #f1f5f9; color: #334155; }
+    .section { margin-bottom: 24px; }
+    .badge { padding: 3px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+    .badge-ok { background: #dcfce7; color: #166534; }
+    .badge-warning { background: #fef3c7; color: #92400e; }
+    .badge-over_budget { background: #fee2e2; color: #991b1b; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Personal Expense Analytics Dashboard</h1>
+    <div class="subtitle">Period: 2026-06-01 to 2026-11-29 &bull; Transactions: 201</div>
+
+    <div class="kpis">
+      <div class="card"><div class="kpi-label">Total Income</div><div class="kpi-value">₹441,747.86</div></div>
+      <div class="card"><div class="kpi-label">Total Expense</div><div class="kpi-value">₹321,263.74</div></div>
+      <div class="card"><div class="kpi-label">Net Savings</div><div class="kpi-value">₹120,484.12</div></div>
+      <div class="card"><div class="kpi-label">Savings Rate</div><div class="kpi-value">27.3%</div></div>
+      <div class="card"><div class="kpi-label">Next Month Forecast</div><div class="kpi-value">₹70,421.30</div><div style="font-size:12px;color:#64748b;">Trend: +6050.34/mo</div></div>
+    </div>
+
+    <div class="charts">
+      <div class="card"><img src="monthly_cashflow.png" alt="Monthly Cashflow" /></div>
+      <div class="card"><img src="category_breakdown.png" alt="Category Breakdown" /></div>
+      <div class="card"><img src="budget_vs_actual.png" alt="Budget vs Actual" /></div>
+      <div class="card"><img src="daily_spending_anomalies.png" alt="Daily Spending Anomalies" /></div>
+    </div>
+
+    <div class="card section">
+      <h2>Latest Month Budget Status</h2>
+      <table>
+        <thead><tr><th>Category</th><th>Budget Limit</th><th>Actual Spent</th><th>Utilization</th><th>Status</th></tr></thead>
+        <tbody><tr><td>Shopping</td><td>₹4,500.00</td><td>₹31,082.54</td><td>690.7%</td><td><span class='badge badge-over_budget'>OVER_BUDGET</span></td></tr><tr><td>Healthcare</td><td>₹2,500.00</td><td>₹12,730.97</td><td>509.2%</td><td><span class='badge badge-over_budget'>OVER_BUDGET</span></td></tr><tr><td>Transport</td><td>₹3,500.00</td><td>₹4,534.55</td><td>129.6%</td><td><span class='badge badge-over_budget'>OVER_BUDGET</span></td></tr><tr><td>Rent &amp; Housing</td><td>₹18,000.00</td><td>₹17,500.00</td><td>97.2%</td><td><span class='badge badge-warning'>WARNING</span></td></tr><tr><td>Groceries</td><td>₹7,000.00</td><td>₹5,103.36</td><td>72.9%</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>Utilities</td><td>₹3,500.00</td><td>₹2,504.38</td><td>71.5%</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>Food &amp; Dining</td><td>₹5,000.00</td><td>₹3,300.96</td><td>66.0%</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>Education</td><td>₹3,000.00</td><td>₹1,900.68</td><td>63.4%</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>Entertainment</td><td>₹2,500.00</td><td>₹1,256.41</td><td>50.3%</td><td><span class='badge badge-ok'>OK</span></td></tr><tr><td>Other</td><td>₹2,000.00</td><td>₹0.00</td><td>0.0%</td><td><span class='badge badge-ok'>OK</span></td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card section">
+      <h2>Flagged Spending Anomalies</h2>
+      <table>
+        <thead><tr><th>Date</th><th>Description</th><th>Category</th><th>Amount</th><th>Reason</th></tr></thead>
+        <tbody><tr><td>2026-11-12</td><td>Apple Store Electronics Purchase</td><td>Shopping</td><td>₹28,999.00</td><td>Modified Z-score 38.57 vs category median 1643</td></tr><tr><td>2026-11-20</td><td>Dental Surgery &amp; Hospital Clinic</td><td>Healthcare</td><td>₹9,800.00</td><td>Modified Z-score 38.08 vs category median 477</td></tr><tr><td>2026-10-22</td><td>Team Dinner Celebration Bill</td><td>Food &amp; Dining</td><td>₹4,650.00</td><td>Modified Z-score 32.35 vs category median 407</td></tr><tr><td>2026-06-04</td><td>IndianOil Petrol Pump</td><td>Transport</td><td>₹1,769.08</td><td>Modified Z-score 3.46 vs category median 572</td></tr><tr><td>2026-07-28</td><td>IndianOil Petrol Pump</td><td>Transport</td><td>₹1,733.80</td><td>Modified Z-score 3.36 vs category median 572</td></tr><tr><td>2026-11-29</td><td>IndianOil Petrol Pump</td><td>Transport</td><td>₹1,655.92</td><td>Modified Z-score 3.14 vs category median 572</td></tr><tr><td>2026-10-20</td><td>Zomato Dinner</td><td>Food &amp; Dining</td><td>₹879.83</td><td>Modified Z-score 3.60 vs category median 407</td></tr><tr><td>2026-06-26</td><td>Zomato Dinner</td><td>Food &amp; Dining</td><td>₹807.66</td><td>Modified Z-score 3.05 vs category median 407</td></tr></tbody>
+      </table>
+    </div>
+
+    <div class="card section">
+      <h2>Detected Recurring Bills &amp; Subscriptions</h2>
+      <table>
+        <thead><tr><th>Merchant</th><th>Category</th><th>Occurrences</th><th>Avg Amount</th><th>Last Date</th></tr></thead>
+        <tbody><tr><td>House Rent Transfer</td><td>Rent &amp; Housing</td><td>6</td><td>₹17,500.00</td><td>2026-11-02</td></tr><tr><td>Dmart Supermarket</td><td>Groceries</td><td>13</td><td>₹1,940.91</td><td>2026-10-28</td></tr><tr><td>Bescom Electricity Bill</td><td>Utilities</td><td>6</td><td>₹1,607.39</td><td>2026-11-07</td></tr><tr><td>Bigbasket Groceries</td><td>Groceries</td><td>12</td><td>₹1,444.66</td><td>2026-11-27</td></tr><tr><td>Act Fibernet Broadband</td><td>Utilities</td><td>6</td><td>₹1,099.00</td><td>2026-11-05</td></tr><tr><td>Netflix Subscription</td><td>Entertainment</td><td>6</td><td>₹649.00</td><td>2026-11-10</td></tr><tr><td>Metro Card Recharge</td><td>Transport</td><td>9</td><td>₹476.31</td><td>2026-11-12</td></tr><tr><td>Uber Ride</td><td>Transport</td><td>8</td><td>₹309.49</td><td>2026-11-01</td></tr><tr><td>Spotify Premium</td><td>Entertainment</td><td>6</td><td>₹119.00</td><td>2026-11-12</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
