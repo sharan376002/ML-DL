@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NLP Text Preprocessing Playground Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0f172a; color: #e2e8f0; padding: 24px; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    h1 { color: #38bdf8; margin-bottom: 6px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #334155; vertical-align: top; }
+    th { color: #94a3b8; font-size: 13px; text-transform: uppercase; }
+    .step { font-weight: 600; color: #7dd3fc; width: 260px; }
+    code { background: #020617; padding: 3px 6px; border-radius: 4px; color: #a7f3d0; word-break: break-word; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>NLP Text Preprocessing Playground</h1>
+    <p>Sentences detected: <strong>3</strong> &bull; Final tokens: <strong>21</strong> &bull; Unique vocabulary: <strong>19</strong></p>
+    <div class="card">
+      <h2>Step-by-Step Transformation Trace</h2>
+      <table><thead><tr><th>Stage</th><th>Output</th></tr></thead><tbody><tr><td class='step'>0. Raw Input</td><td><code>&lt;p&gt;Hey @alex! I&#x27;m studying #NLP &amp;amp; Machine Learning in 2026 at https://example.com/nlp-guide (contact me@test.org)! The café Wi-Fi wasn&#x27;t working, so we ran 3 quick tests, bought better books, and kept learning happily.&lt;/p&gt;</code></td></tr><tr><td class='step'>1. Clean Noise (HTML/URL/Email)</td><td><code>Hey ! I&#x27;m studying NLP &amp; Machine Learning in 2026 at (contact )! The café Wi-Fi wasn&#x27;t working, so we ran 3 quick tests, bought better books, and kept learning happily.</code></td></tr><tr><td class='step'>2. Unicode Normalization</td><td><code>Hey ! I&#x27;m studying NLP &amp; Machine Learning in 2026 at (contact )! The cafe Wi-Fi wasn&#x27;t working, so we ran 3 quick tests, bought better books, and kept learning happily.</code></td></tr><tr><td class='step'>3. Expand Contractions</td><td><code>Hey ! i am studying NLP &amp; Machine Learning in 2026 at (contact )! The cafe Wi-Fi was not working, so we ran 3 quick tests, bought better books, and kept learning happily.</code></td></tr><tr><td class='step'>4. Lowercase</td><td><code>hey ! i am studying nlp &amp; machine learning in 2026 at (contact )! the cafe wi-fi was not working, so we ran 3 quick tests, bought better books, and kept learning happily.</code></td></tr><tr><td class='step'>5. Punctuation &amp; Numbers (token)</td><td><code>hey i am studying nlp machine learning in &lt;NUM&gt; at contact the cafe wi fi was not working so we ran &lt;NUM&gt; quick tests bought better books and kept learning happily</code></td></tr><tr><td class='step'>6. Word Tokenization</td><td><code>[&#x27;hey&#x27;, &#x27;i&#x27;, &#x27;am&#x27;, &#x27;studying&#x27;, &#x27;nlp&#x27;, &#x27;machine&#x27;, &#x27;learning&#x27;, &#x27;in&#x27;, &#x27;&lt;NUM&gt;&#x27;, &#x27;at&#x27;, &#x27;contact&#x27;, &#x27;the&#x27;, &#x27;cafe&#x27;, &#x27;wi&#x27;, &#x27;fi&#x27;, &#x27;was&#x27;, &#x27;not&#x27;, &#x27;working&#x27;, &#x27;so&#x27;, &#x27;we&#x27;, &#x27;ran&#x27;, &#x27;&lt;NUM&gt;&#x27;, &#x27;quick&#x27;, &#x27;tests&#x27;, &#x27;bought&#x27;, &#x27;better&#x27;, &#x27;books&#x27;, &#x27;and&#x27;, &#x27;kept&#x27;, &#x27;learning&#x27;, &#x27;happily&#x27;]</code></td></tr><tr><td class='step'>7. Stopword Removal</td><td><code>[&#x27;hey&#x27;, &#x27;studying&#x27;, &#x27;nlp&#x27;, &#x27;machine&#x27;, &#x27;learning&#x27;, &#x27;&lt;NUM&gt;&#x27;, &#x27;contact&#x27;, &#x27;cafe&#x27;, &#x27;wi&#x27;, &#x27;fi&#x27;, &#x27;working&#x27;, &#x27;ran&#x27;, &#x27;&lt;NUM&gt;&#x27;, &#x27;quick&#x27;, &#x27;tests&#x27;, &#x27;bought&#x27;, &#x27;better&#x27;, &#x27;books&#x27;, &#x27;kept&#x27;, &#x27;learning&#x27;, &#x27;happily&#x27;]</code></td></tr><tr><td class='step'>8. Final Normalization (lemmatize)</td><td><code>[&#x27;hey&#x27;, &#x27;study&#x27;, &#x27;nlp&#x27;, &#x27;machine&#x27;, &#x27;learn&#x27;, &#x27;&lt;NUM&gt;&#x27;, &#x27;contact&#x27;, &#x27;cafe&#x27;, &#x27;wi&#x27;, &#x27;fi&#x27;, &#x27;work&#x27;, &#x27;run&#x27;, &#x27;&lt;NUM&gt;&#x27;, &#x27;quick&#x27;, &#x27;test&#x27;, &#x27;buy&#x27;, &#x27;good&#x27;, &#x27;book&#x27;, &#x27;kept&#x27;, &#x27;learn&#x27;, &#x27;happily&#x27;]</code></td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Stemming vs. Lemmatization Comparison</h2>
+      <table><thead><tr><th>Clean Token</th><th>Stem</th><th>Lemma</th></tr></thead><tbody><tr><td>ran</td><td><code>ran</code></td><td><code>run</code></td></tr><tr><td>bought</td><td><code>bought</code></td><td><code>buy</code></td></tr><tr><td>better</td><td><code>better</code></td><td><code>good</code></td></tr><tr><td>happily</td><td><code>happi</code></td><td><code>happily</code></td></tr></tbody></table>
+    </div>
+    <div class="card">
+      <h2>Top Word Frequencies &amp; Bigrams</h2>
+      <p><strong>Bigrams:</strong> <code>hey study, study nlp, nlp machine, machine learn, learn &lt;NUM&gt;, &lt;NUM&gt; contact, contact cafe, cafe wi, wi fi, fi work, work run, run &lt;NUM&gt;, &lt;NUM&gt; quick, quick test, test buy, buy good, good book, book kept, kept learn, learn happily</code></p>
+      <table><thead><tr><th>Token</th><th>Count</th></tr></thead><tbody><tr><td><code>learn</code></td><td>2</td></tr><tr><td><code>&lt;NUM&gt;</code></td><td>2</td></tr><tr><td><code>hey</code></td><td>1</td></tr><tr><td><code>study</code></td><td>1</td></tr><tr><td><code>nlp</code></td><td>1</td></tr><tr><td><code>machine</code></td><td>1</td></tr><tr><td><code>contact</code></td><td>1</td></tr><tr><td><code>cafe</code></td><td>1</td></tr><tr><td><code>wi</code></td><td>1</td></tr><tr><td><code>fi</code></td><td>1</td></tr></tbody></table>
+    </div>
+  </div>
+</body>
+</html>
