@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SMS Spam Detector Evaluation Report</title>
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; background: #0f172a; color: #e2e8f0; padding: 24px; }
+    .wrap { max-width: 1080px; margin: 0 auto; }
+    h1 { color: #38bdf8; margin-bottom: 4px; }
+    .card { background: #1e293b; border: 1px solid #334155; border-radius: 10px; padding: 18px; margin-bottom: 18px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 8px; font-size: 14px; }
+    th, td { text-align: left; padding: 10px; border-bottom: 1px solid #334155; }
+    th { color: #94a3b8; text-transform: uppercase; font-size: 12px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 16px; margin-bottom: 18px; }
+    img { width: 100%; border-radius: 8px; background: #fff; }
+    .badge { padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .badge-ham { background: #dcfce7; color: #166534; }
+    .badge-spam { background: #fee2e2; color: #991b1b; }
+    code { color: #a7f3d0; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>SMS Spam Message Detector &mdash; Evaluation Report</h1>
+    <p>Selected Decision Threshold: <strong>0.50</strong></p>
+
+    <div class="card">
+      <h2>Model Comparison (Test Split)</h2>
+      <table>
+        <thead><tr><th>Model</th><th>Threshold</th><th>Accuracy</th><th>Precision</th><th>Recall</th><th>F1</th><th>ROC-AUC</th><th>Confusion Matrix</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Multinomial Naive Bayes</strong></td><td>0.50</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>TP=29, FP=0, FN=0, TN=131</td></tr>
+          <tr><td><strong>Logistic Regression</strong></td><td>0.50</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>1.0000</td><td>TP=29, FP=0, FN=0, TN=131</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="grid">
+      <div class="card"><img src="confusion_matrix.png" alt="Confusion Matrix" /></div>
+      <div class="card"><img src="threshold_tradeoff.png" alt="Threshold Tradeoff" /></div>
+    </div>
+    <div class="card"><img src="top_spam_indicators.png" alt="Top Spam vs Ham Indicators" /></div>
+
+    <div class="card">
+      <h2>Sample Message Predictions &amp; Explanations</h2>
+      <table>
+        <thead><tr><th>SMS Message</th><th>Prediction</th><th>Spam Prob</th><th>Top Trigger Features</th></tr></thead>
+        <tbody><tr><td>Your OTP for HDFC Bank login is 482910. Do not share it with anyone.</td><td><span class='badge badge-ham'>HAM</span></td><td>2.9%</td><td><code>sig_upper_ratio, sig_exclam_count, sig_has_url, sig_has_money_or_phone</code></td></tr><tr><td>Hey Priya, are we still meeting at 17:30 near Coffee Day?</td><td><span class='badge badge-ham'>HAM</span></td><td>0.3%</td><td><code>sig_char_len, sig_exclam_count, sig_has_url, sig_has_money_or_phone</code></td></tr><tr><td>CONGRATULATIONS! You WON $1000 cash prize! Claim NOW at http://bit.ly/claim-now99!</td><td><span class='badge badge-spam'>SPAM</span></td><td>100.0%</td><td><code>sig_exclam_count, sig_has_url, sig_upper_ratio, sig_char_len</code></td></tr><tr><td>URGENT: Your SBI NetBanking KYC expired! Update immediately: https://secure-verify-kyc.xyz/login</td><td><span class='badge badge-spam'>SPAM</span></td><td>99.7%</td><td><code>sig_has_url, sig_char_len, sig_exclam_count, sig_upper_ratio</code></td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</body>
+</html>
